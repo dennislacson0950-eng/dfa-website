@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DFA | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="brand">
+        <div class="dfa-seal">DFA</div>
+
+        <div class="brand-text">
+            <h1>DEPARTMENT OF<br>FOREIGN AFFAIRS</h1>
+            <p>REPUBLIC OF THE PHILIPPINES</p>
+        </div>
+    </div>
+</header>
+
+<!-- ADMIN NAVIGATION -->
+<nav class="admin-navigation">
+    <span>ADMINISTRATION PORTAL</span>
+    <a href="admin-login.html" class="logout-button"
+       onclick="return confirmLogout()">
+        ↪ Logout
+    </a>
+</nav>
+
+<main class="admin-container">
+
+    <!-- WELCOME -->
+    <section class="admin-welcome">
+        <div class="dashboard-header">
+            <div>
+                <p class="admin-label">ADMINISTRATION</p>
+                <h2>Admin Dashboard</h2>
+                <p>Welcome to the DFA Website Management Portal.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-icon">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Demo Account</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="demo-notice">
+        <strong>DEMO MODE:</strong>
+        This dashboard currently uses sample data.
+        It is not connected to a real database or secure login system.
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="admin-section">
+        <div class="admin-section-heading">
+            <div>
+                <p class="admin-label">OVERVIEW</p>
+                <h2>Dashboard Statistics</h2>
+            </div>
+        </div>
+
+        <div class="admin-stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">▤</div>
+                <p>Total Requests</p>
+                <strong id="totalRequests">4</strong>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">◎</div>
+                <p>Active Alliances</p>
+                <strong id="activeAlliances">3</strong>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">◷</div>
+                <p>Pending Requests</p>
+                <strong id="pendingRequests">2</strong>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">×</div>
+                <p>Rejected Requests</p>
+                <strong id="rejectedRequests">0</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ADMIN MENU -->
+    <section class="admin-section">
+        <p class="admin-label">MANAGEMENT</p>
+        <h2>Administration Menu</h2>
+
+        <div class="admin-menu">
+
+            <button onclick="showPanel('overview')">
+                <span>▦</span>
+                <strong>Dashboard Overview</strong>
+                <small>View portal information</small>
+            </button>
+
+            <button onclick="showPanel('requests')">
+                <span>✉</span>
+                <strong>Alliance Requests</strong>
+                <small>Review sample applications</small>
+            </button>
+
+            <button onclick="showPanel('alliances')">
+                <span>◎</span>
+                <strong>Alliance List</strong>
+                <small>View alliance records</small>
+            </button>
+
+            <button onclick="showPanel('administrators')">
+                <span>♙</span>
+                <strong>Administrators</strong>
+                <small>View administrator directory</small>
+            </button>
+
+            <button onclick="showPanel('settings')">
+                <span>⚙</span>
+                <strong>Website Settings</strong>
+                <small>Manage demo settings</small>
+            </button>
+
+        </div>
+    </section>
+
+    <!-- OVERVIEW PANEL -->
+    <section id="overview" class="admin-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="admin-label">DASHBOARD</p>
+                <h2>Welcome, Administrator</h2>
+            </div>
+            <span class="status-badge status-demo">Demo Mode</span>
+        </div>
+
+        <p>
+            This is the central administration area of the DFA
+            Information Portal. Use the management menu to explore
+            the different website administration sections.
+        </p>
+
+        <div class="overview-info">
+            <div>
+                <strong>Portal Name</strong>
+                <p>DFA Information Portal</p>
+            </div>
+
+            <div>
+                <strong>Portal Status</strong>
+                <p>Demonstration</p>
+            </div>
+
+            <div>
+                <strong>Access Level</strong>
+                <p>Sample Administrator</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALLIANCE REQUESTS -->
+    <section id="requests" class="admin-panel hidden">
+
+        <div class="panel-heading">
+            <div>
+                <p class="admin-label">APPLICATION MANAGEMENT</p>
+                <h2>Alliance Requests</h2>
+            </div>
+        </div>
+
+        <p>Review and manage the sample alliance applications.</p>
+
+        <input
+            type="search"
+            id="requestSearch"
+            class="admin-search"
+            placeholder="Search organization..."
+            oninput="filterRequests()"
+        >
+
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Organization</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="requestTable">
+
+                    <tr>
+                        <td>Sample Organization A</td>
+                        <td>Educational</td>
+                        <td class="status">Pending</td>
+                        <td class="action-cell">
+                            <button class="approve-btn"
+                                onclick="updateRequest(this,'Approved')">
+                                Approve
+                            </button>
+
+                            <button class="reject-btn"
+                                onclick="updateRequest(this,'Rejected')">
+                                Reject
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Sample Organization B</td>
+                        <td>International</td>
+                        <td class="status">Pending</td>
+                        <td class="action-cell">
+                            <button class="approve-btn"
+                                onclick="updateRequest(this,'Approved')">
+                                Approve
+                            </button>
+
+                            <button class="reject-btn"
+                                onclick="updateRequest(this,'Rejected')">
+                                Reject
+                            </button>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>Sample Organization C</td>
+                        <td>Cultural</td>
+                        <td class="status">Approved</td>
+                        <td>Reviewed</td>
+                    </tr>
+
+                    <tr>
+                        <td>Sample Organization D</td>
+                        <td>Educational</td>
+                        <td class="status">Approved</td>
+                        <td>Reviewed</td>
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ALLIANCE LIST -->
+    <section id="alliances" class="admin-panel hidden">
+
+        <div class="panel-heading">
+            <div>
+                <p class="admin-label">PARTNERSHIP DIRECTORY</p>
+                <h2>Alliance List</h2>
+            </div>
+        </div>
+
+        <p>Sample records of registered alliance partners.</p>
+
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Organization</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Sample Alliance A</td>
+                        <td>Educational</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Sample Alliance B</td>
+                        <td>Cultural</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Sample Alliance C</td>
+                        <td>International</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+
+    <!-- ADMINISTRATORS -->
+    <section id="administrators" class="admin-panel hidden">
+
+        <div class="panel-heading">
+            <div>
+                <p class="admin-label">USER DIRECTORY</p>
+                <h2>Administrators</h2>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Administrator</th>
+                        <th>Position</th>
+                        <th>Access</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Admin User 01</td>
+                        <td>System Administrator</td>
+                        <td>Full Access (Sample)</td>
+                    </tr>
+
+                    <tr>
+                        <td>Admin User 02</td>
+                        <td>Alliance Officer</td>
+                        <td>Limited Access (Sample)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="demo-notice">
+            Administrator accounts and permissions are sample records.
+            No real account management is available.
+        </div>
+
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="settings" class="admin-panel hidden">
+
+        <div class="panel-heading">
+            <div>
+                <p class="admin-label">CONFIGURATION</p>
+                <h2>Website Settings</h2>
+            </div>
+        </div>
+
+        <div class="settings-form">
+
+            <label for="siteName">Website Name</label>
+
+            <input
+                type="text"
+                id="siteName"
+                value="DFA Information Portal"
+            >
+
+            <label for="siteStatus">Website Status</label>
+
+            <select id="siteStatus">
+                <option>Online</option>
+                <option>Maintenance</option>
+            </select>
+
+            <button class="primary-btn" onclick="saveSettings()">
+                Save Demo Settings
+            </button>
+
+            <p id="settingsMessage"></p>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-content">
+        <h3>DEPARTMENT OF FOREIGN AFFAIRS</h3>
+        <p>Administration Portal | Website Demonstration Project</p>
+        <a href="index.html">Return to Homepage</a>
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 DFA Information Portal. Demonstration only.
+    </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+<script>
+
+    function showPanel(panelId) {
+
+        const panels = [
+            "overview",
+            "requests",
+            "alliances",
+            "administrators",
+            "settings"
+        ];
+
+        panels.forEach(function(id) {
+            document.getElementById(id).classList.add("hidden");
+        });
+
+        document.getElementById(panelId).classList.remove("hidden");
+
+        document.getElementById(panelId).scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    }
+
+    function confirmLogout() {
+        return confirm("Are you sure you want to leave the dashboard?");
+    }
+
+    function updateRequest(button, newStatus) {
+
+        const row = button.closest("tr");
+        const statusCell = row.querySelector(".status");
+
+        statusCell.textContent = newStatus;
+        row.cells[3].textContent = "Reviewed";
+
+        updateStatistics();
+
+    }
+
+    function updateStatistics() {
+
+        const statuses = document.querySelectorAll(
+            "#requestTable .status"
+        );
+
+        let pending = 0;
+        let approved = 0;
+        let rejected = 0;
+
+        statuses.forEach(function(cell) {
+
+            const status = cell.textContent.trim();
+
+            if (status === "Pending") pending++;
+            if (status === "Approved") approved++;
+            if (status === "Rejected") rejected++;
+
+        });
+
+        document.getElementById("totalRequests").textContent =
+            statuses.length;
+
+        document.getElementById("pendingRequests").textContent =
+            pending;
+
+        document.getElementById("activeAlliances").textContent =
+            approved;
+
+        document.getElementById("rejectedRequests").textContent =
+            rejected;
+
+    }
+
+    function filterRequests() {
+
+        const search = document.getElementById(
+            "requestSearch"
+        ).value.toLowerCase();
+
+        const rows = document.querySelectorAll(
+            "#requestTable tr"
+        );
+
+        rows.forEach(function(row) {
+
+            const organization =
+                row.cells[0].textContent.toLowerCase();
+
+            row.style.display = organization.includes(search)
+                ? ""
+                : "none";
+
+        });
+
+    }
+
+    function saveSettings() {
+
+        const name = document.getElementById("siteName").value;
+        const status = document.getElementById("siteStatus").value;
+
+        document.getElementById("settingsMessage").textContent =
+            "Demo settings updated: " + name + " — " + status;
+
+    }
+
+    updateStatistics();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chain of Command | DFA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="seal">DFA</div>
+      <div>
+        <h1>DEPARTMENT OF FOREIGN AFFAIRS</h1>
+        <p>REPUBLIC OF THE PHILIPPINES</p>
+      </div>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰ MENU</button>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner" id="navMenu">
+    <a href="index.html">HOME</a>
+    <a href="index.html#announcements">ANNOUNCEMENTS</a>
+    <a href="index.html#services">SERVICES</a>
+    <a href="alliance-request.html">ALLIANCE REQUEST</a>
+    <a href="alliance-list.html">ALLIANCE LIST</a>
+    <a href="chain-of-command.html" class="active">CHAIN OF COMMAND</a>
+    <a href="index.html#about">ABOUT DFA</a>
+    <a href="index.html#contact">CONTACT</a>
+  </div>
+</nav>
+
+<section class="page-heading">
+  <div class="eyebrow">DEPARTMENT ADMINISTRATION</div>
+  <h2>Chain of Command</h2>
+  <p>Organizational hierarchy and administrative structure.</p>
+</section>
+
+<main class="container">
+  <section class="content-panel">
+
+    <h2 class="section-title">Organizational Structure</h2>
+
+    <p class="section-intro">
+      Explore the leadership positions and reporting structure
+      of the department.
+    </p>
+
+    <div class="command-chart">
+
+      <div class="command-box">
+        <h3>SECRETARY OF FOREIGN AFFAIRS</h3>
+        <p>Department Head</p>
+      </div>
+
+      <div class="command-arrow">↓</div>
+
+      <div class="command-box">
+        <h3>UNDERSECRETARIES</h3>
+        <p>Department Leadership</p>
+      </div>
+
+      <div class="command-arrow">↓</div>
+
+      <div class="command-row">
+
+        <div class="command-card">
+          <h3>Office Directors</h3>
+          <p>Office Administration and Supervision</p>
+        </div>
+
+        <div class="command-card">
+          <h3>Division Chiefs</h3>
+          <p>Division Management and Coordination</p>
+        </div>
+
+      </div>
+
+      <div class="command-arrow">↓</div>
+
+      <div class="command-row">
+
+        <div class="command-card">
+          <h3>Section Heads</h3>
+          <p>Section Supervision</p>
+        </div>
+
+        <div class="command-card">
+          <h3>Unit Heads</h3>
+          <p>Unit Coordination</p>
+        </div>
+
+      </div>
+
+      <div class="command-arrow">↓</div>
+
+      <div class="command-box">
+        <h3>PERSONNEL AND STAFF</h3>
+        <p>Administrative and Operational Support</p>
+      </div>
+
+    </div>
+
+    <div class="notice">
+      <strong>Note:</strong> This is an illustrative hierarchy
+      for this website demonstration. It should not be treated
+      as the official organizational chart of the Philippine
+      Department of Foreign Affairs.
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <strong>DEPARTMENT OF FOREIGN AFFAIRS</strong>
+  <p>Department Administration Portal</p>
+  <p>© 2026 DFA Portal. All rights reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>

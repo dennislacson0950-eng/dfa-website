@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alliance Request | DFA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="seal">DFA</div>
+      <div>
+        <h1>DEPARTMENT OF FOREIGN AFFAIRS</h1>
+        <p>REPUBLIC OF THE PHILIPPINES</p>
+      </div>
+    </div>
+    <button class="menu-btn" onclick="toggleMenu()">☰ MENU</button>
+  </div>
+</header>
+
+<nav>
+  <div class="nav-inner" id="navMenu">
+    <a href="index.html">HOME</a>
+    <a href="index.html#announcements">ANNOUNCEMENTS</a>
+    <a href="index.html#services">SERVICES</a>
+    <a href="alliance-request.html" class="active">ALLIANCE REQUEST</a>
+    <a href="alliance-list.html">ALLIANCE LIST</a>
+    <a href="chain-of-command.html">CHAIN OF COMMAND</a>
+    <a href="index.html#about">ABOUT DFA</a>
+    <a href="index.html#contact">CONTACT</a>
+  </div>
+</nav>
+
+<section class="page-heading">
+  <div class="eyebrow">ALLIANCE MANAGEMENT</div>
+  <h2>Alliance Request</h2>
+  <p>Submit an official alliance proposal for review.</p>
+</section>
+
+<main class="container">
+  <section class="content-panel">
+
+    <h2 class="section-title">Alliance Application Form</h2>
+    <p class="section-intro">
+      Complete the information below to prepare an alliance request.
+    </p>
+
+    <form id="allianceForm">
+
+      <h3> I. Organization Information</h3>
+      <br>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="orgName">Organization Name *</label>
+          <input id="orgName" name="orgName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="orgType">Organization Type *</label>
+          <select id="orgType" name="orgType" required>
+            <option value="">Select type</option>
+            <option>Government Organization</option>
+            <option>Diplomatic Organization</option>
+            <option>Educational Organization</option>
+            <option>Private Organization</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country / Location *</label>
+          <input id="country" name="country" required>
+        </div>
+
+        <div class="form-group">
+          <label for="website">Website or Social Media Link</label>
+          <input id="website" name="website" type="url"
+                 placeholder="https://">
+        </div>
+
+      </div>
+
+      <br>
+      <h3>II. Representative Information</h3>
+      <br>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="repName">Representative Name *</label>
+          <input id="repName" name="repName" required>
+        </div>
+
+        <div class="form-group">
+          <label for="position">Position / Title *</label>
+          <input id="position" name="position" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input id="email" name="email" type="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contact">Contact Information</label>
+          <input id="contact" name="contact">
+        </div>
+
+      </div>
+
+      <br>
+      <h3>III. Alliance Proposal</h3>
+      <br>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="allianceType">Proposed Alliance Type *</label>
+          <select id="allianceType" name="allianceType" required>
+            <option value="">Select alliance type</option>
+            <option>Diplomatic Alliance</option>
+            <option>Strategic Alliance</option>
+            <option>Educational Cooperation</option>
+            <option>Economic Cooperation</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="date">Date of Application *</label>
+          <input id="date" name="date" type="date" required>
+        </div>
+
+        <div class="form-group full">
+          <label for="purpose">Purpose of Alliance *</label>
+          <textarea id="purpose" name="purpose" required></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label for="proposal">Additional Proposal / Details</label>
+          <textarea id="proposal" name="proposal"></textarea>
+        </div>
+
+      </div>
+
+      <div class="notice">
+        By submitting this demonstration form, you acknowledge
+        that the information is intended for an alliance proposal.
+        This prototype does not transmit or permanently store submissions.
+      </div>
+
+      <button type="submit" class="btn">
+        SUBMIT ALLIANCE REQUEST
+      </button>
+
+      <p id="formMessage" role="status" aria-live="polite"
+         style="margin-top:18px;font-weight:bold;"></p>
+
+    </form>
+  </section>
+</main>
+
+<footer>
+  <strong>DEPARTMENT OF FOREIGN AFFAIRS</strong>
+  <p>Alliance Management Portal</p>
+  <p>© 2026 DFA Portal. All rights reserved.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById("navMenu").classList.toggle("show");
+}
+
+document.getElementById("allianceForm").addEventListener("submit",
+  function(event) {
+    event.preventDefault();
+
+    document.getElementById("formMessage").textContent =
+      "Demo only: Your form has been validated, but the request has not been sent or saved. A secure backend is needed for actual submissions.";
+
+    document.getElementById("formMessage").style.color = "#875c0b";
+  }
+);
+</script>
+
+</body>
+</html>
